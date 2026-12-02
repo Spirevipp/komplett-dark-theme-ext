@@ -1,0 +1,42 @@
+name: Release extension
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the tagged source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Bundle the extension
+        id: bundle
+        shell: pwsh
+        run: |
+          $archive = ./make-release.ps1 -ReleaseTag $env:GITHUB_REF_NAME
+          "archive=$archive" >> $env:GITHUB_OUTPUT
+
+      - name: Publish the GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE: ${{ steps.bundle.outputs.archive }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$ARCHIVE" \
+            --verify-tag \
+            --title "Komplett Dark Theme $GITHUB_REF_NAME" \
+            --generate-notes \
+            --notes 'Download and extract the ZIP. In `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the extracted folder.'
