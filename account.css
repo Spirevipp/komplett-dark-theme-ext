@@ -1,0 +1,228 @@
+/* The account dropdown is part of the shared header, including on storefront pages. */
+html[data-komplett-dark] .user-profile__dropdown .user-profile__item {
+  border-bottom-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark] .user-profile__dropdown .user-profile__item:first-of-type::after {
+  border-bottom-color: var(--kd-surface) !important;
+}
+
+html[data-komplett-dark] .user-profile__dropdown .user-profile__item:is(:hover, :focus-within) {
+  background-color: var(--kd-raised) !important;
+}
+
+html[data-komplett-dark] .user-profile__dropdown
+  .user-profile__item:first-of-type:is(:hover, :focus-within)::after {
+  border-bottom-color: var(--kd-raised) !important;
+}
+
+html[data-komplett-dark] :is(.user-profile__dropdown, .user-profile-menu__cell)
+  .user-profile__item--wrapper svg path[fill="black"] {
+  fill: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] .user-profile-menu__cell .user-profile__item--label {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] .user-profile__dropdown .user-profile__item--wrapper:focus-visible {
+  outline: 2px solid var(--kd-link);
+  outline-offset: -2px;
+}
+
+html[data-komplett-dark][data-komplett-account] :is(main#app, body > #root) {
+  background-color: var(--kd-page) !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] main#app > h1 {
+  color: var(--kd-text) !important;
+}
+
+/* Orders use a separate legacy table, and Bedrift has a list variant. */
+html[data-komplett-dark][data-komplett-account] :is(
+  .tidy-orders-header, .tidy-orders-header-b2b, .mp-order-group, .mp-order-group-b2b
+) {
+  background-color: var(--kd-surface) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] :is(.mp-order-group, .mp-order-group-b2b) {
+  border-top-color: var(--kd-page) !important;
+}
+
+html[data-komplett-dark][data-komplett-account]
+  :is(.tidy-orders-header li, .tidy-orders-header-b2b li, .tidy-orders-group-header) {
+  color: var(--kd-muted) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] :is(.tidy-orders-list, .tidy-orders-list-b2b) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] :is(.tidy-orders-list table tr, ul.tidy-orders-layout-b2b) {
+  border-top-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-account]
+  :is(.tidy-orders-list table tr, ul.tidy-orders-layout-b2b):not(.table-header):is(:hover, :focus-within) {
+  background-color: var(--kd-raised) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] :is(
+  .tidy-orders-list td:not(.order-number) a, .tidy-orders-layout-b2b li:not(.order-number-b2b) a
+) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-account]
+  :is(.tidy-orders-list .order-number a, .tidy-orders-layout-b2b .order-number-b2b a) {
+  color: var(--kd-link) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .tidy-search-field input {
+  border-color: #68717d !important;
+}
+
+/* Order details and delivery status. */
+html[data-komplett-dark][data-komplett-account] .order :is(
+  .products-table .table-header-body, .products-table .cell.track,
+  .products-table .cell.right-arrow, .product-list-footer
+) {
+  background-color: var(--kd-surface) !important;
+  color: var(--kd-text) !important;
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .order .products-table .cell.track:hover {
+  background-color: var(--kd-raised) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .order
+  :is(.products-table .table-sub-headers, .products-table .table-row, .products-table .cell.info) {
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .order
+  :is(.products-table .table-sub-header, .products-table .table-col.price, .product-price .price) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .order .product-price .discounted-price {
+  color: var(--kd-muted) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .order
+  :is(.product-list-footer, .products-table) .price > .reduced {
+  background-color: #193942 !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-account]
+  .status-list li:not(.open, .finished, .in-progress, .canceled) .status-icon-container .circle {
+  background-color: var(--kd-raised) !important;
+  border-color: #68717d !important;
+}
+
+/* Min side, profile cards, returns, and trade-in. */
+html[data-komplett-dark][data-komplett-account] :is(
+  .my-page .card, .profile-component-card, .returns-page .return-card, [class*="_tradeInOfferCard_"]
+) {
+  background-color: var(--kd-surface) !important;
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .profile-component-card__header {
+  background-color: var(--kd-raised) !important;
+  color: var(--kd-text) !important;
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .returns-page .return-card:is(:hover, :focus-visible) {
+  background-color: var(--kd-raised) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .returns-page :is(
+  h1, .return-card h2, .return-card-product-name, .return-card-info-bold
+) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .returns-page .return-card-info-label {
+  color: var(--kd-muted) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] :is(
+  .my-page-logout-button, .order-action-buttons .tertiary-grey, .profile-section .btn-small,
+  .show-more .round-transparent, .cookie-settings [class*="Button-module__clear"]
+):not(.primary, .btn-primary, .button-primary, :disabled) {
+  background-color: var(--kd-raised) !important;
+  border-color: #68717d !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] :is(
+  .my-page-logout-button, .order-action-buttons .tertiary-grey, .profile-section .btn-small,
+  .show-more .round-transparent, .cookie-settings [class*="Button-module__clear"]
+):not(.primary, .btn-primary, .button-primary, :disabled):hover {
+  background-color: var(--kd-border) !important;
+}
+
+/* Consent controls retain the site's yellow checked state. */
+html[data-komplett-dark][data-komplett-account] :is(
+  .business-component-card :is(h2, h3, p, label),
+  .consent-toggle :is([class*="Toggle-module__label"], [class*="Toggle-module__readMore"]),
+  .club-date-of-birth__field button
+) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .business-component-card {
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .consent-toggle [class*="Toggle-module__description"] {
+  color: var(--kd-muted) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] :is(
+  .club-date-of-birth__field, .consent-toggle input:not(:checked) + [class*="Toggle-module__track"]
+) {
+  background-color: var(--kd-raised) !important;
+  border-color: #68717d !important;
+}
+
+html[data-komplett-dark][data-komplett-account]
+  .consent-toggle input:not(:checked) + [class*="Toggle-module__track"] [class*="Toggle-module__knob"] {
+  background-color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-account]
+  .consent-toggle input:focus-visible + [class*="Toggle-module__track"] {
+  outline: 2px solid var(--kd-link);
+  outline-offset: 2px;
+}
+
+html[data-komplett-dark][data-komplett-account] .club-date-of-birth__field:focus-within {
+  box-shadow: 0 0 0 2px var(--kd-link) !important;
+}
+
+/* KLUBB already uses variables for headings, skeletons, and the muted band. */
+html[data-komplett-dark][data-komplett-account] main:has(.club-ssr-ladder) {
+  --club-hero-heading-color: var(--kd-text);
+  --club-text-color: var(--kd-text);
+  --club-surface-muted-color: var(--kd-surface);
+  --club-skeleton-fill-color: var(--kd-surface);
+}
+
+html[data-komplett-dark][data-komplett-account] .club-ssr-ladder :is(li > article, details) {
+  background-color: var(--kd-surface) !important;
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .club-ssr-ladder [class*="_progress_"] [class*="_bar_"] {
+  background-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-account] .club-ssr-ladder [class*="_progress_"] [class*="_summary_"] {
+  color: var(--kd-text) !important;
+}

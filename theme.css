@@ -1,0 +1,661 @@
+html[data-komplett-dark] {
+  color-scheme: dark;
+  --kd-page: #14161a;
+  --kd-surface: #1e2228;
+  --kd-raised: #292f37;
+  --kd-text: #ecedf0;
+  --kd-muted: #b9c0cb;
+  --kd-border: #414a56;
+  --kd-link: #93ceff;
+  background-color: var(--kd-page) !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] :is(body, #MainContent, .maincontent-container, .main-body) {
+  background-color: var(--kd-page) !important;
+  color: var(--kd-text) !important;
+}
+
+/* The campaign editor can set the default text color inline on headings. */
+html[data-komplett-dark] .campaign-content .rte-content
+  :is(h1, h2, h3, h4, h5, h6):is([style^="color: rgb(34, 34, 34)"], [style*="; color: rgb(34, 34, 34)"]) {
+  color: var(--kd-text) !important;
+}
+
+/* LIVE Kjøpshjelp pins the step copy and FAQ heading to light-mode ink. */
+html[data-komplett-dark]:has(> head > link[rel="canonical"][href*="/kampanje/138467/"])
+  .campaign-content .rte-content :is([style^="color: #222222;"], [style*="; color: #222222;"]) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark]:has(> head > link[rel="canonical"][href*="/kampanje/138467/"])
+  .campaign-content .rte-content a[style^="color: #1f1a49;"] {
+  color: var(--kd-link) !important;
+}
+
+html[data-komplett-dark] .breadcrumbs span.breadcrumb-item-link {
+  color: var(--kd-muted) !important;
+}
+
+/* The help center publishes rich text with inline colors from its light palette. */
+html[data-komplett-dark][data-komplett-service]
+  [data-komplett-service-surface]:not([data-komplett-service-native] *) {
+  background-color: var(--kd-service-bg) !important;
+  border-color: var(--kd-service-border) !important;
+}
+
+[data-komplett-service-surface] {
+  --kd-service-bg: var(--kd-surface);
+  --kd-service-border: var(--kd-border);
+}
+
+[data-komplett-service-surface="raised"] {
+  --kd-service-bg: var(--kd-raised);
+}
+
+[data-komplett-service-surface="warning"] {
+  --kd-service-bg: #33291b;
+  --kd-service-border: #896939;
+}
+
+[data-komplett-service-surface="info"] {
+  --kd-service-bg: #172d41;
+  --kd-service-border: #426887;
+}
+
+html[data-komplett-dark][data-komplett-service]
+  [data-komplett-service-ink]:not([data-komplett-service-native], [data-komplett-service-native] *) {
+  color: var(--kd-service-ink, var(--kd-text)) !important;
+}
+
+[data-komplett-service-ink="text"] { --kd-service-ink: var(--kd-text); }
+[data-komplett-service-ink="muted"] { --kd-service-ink: var(--kd-muted); }
+[data-komplett-service-ink="link"] { --kd-service-ink: var(--kd-link); }
+[data-komplett-service-ink="warning"] { --kd-service-ink: #ffdb9e; }
+[data-komplett-service-ink="info"] { --kd-service-ink: #b2dcfc; }
+
+html[data-komplett-dark][data-komplett-service] main :is(.expandable-block.card, .js-toc) {
+  background-color: var(--kd-surface) !important;
+  border-color: var(--kd-border) !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-service] main .expandable-block > h3 {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-service] main .expandable-block > h3:focus-visible {
+  outline: 2px solid var(--kd-link);
+  outline-offset: -2px;
+}
+
+html[data-komplett-dark][data-komplett-service] main .faq-section,
+html[data-komplett-dark][data-komplett-service] main .faq-section .question-block > :is(h2, h3) {
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-service] main .faq-section .faq-category > h2 {
+  background-color: var(--kd-surface) !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-service] main .faq-section .question-block > h3 {
+  color: var(--kd-link) !important;
+}
+
+html[data-komplett-dark][data-komplett-service] main .faq-section .question-block > :is(h2, h3) .fa-icon {
+  color: inherit !important;
+}
+
+html[data-komplett-dark][data-komplett-service] main .faq-section
+  .question-block:is(.open, [aria-expanded="true"]) > :is(h2, h3),
+html[data-komplett-dark][data-komplett-service] main .faq-section
+  .question-block > :is(h2, h3):is(:hover, :focus-visible) {
+  background-color: var(--kd-raised) !important;
+}
+
+html[data-komplett-dark][data-komplett-service] main .faq-section .question-block > :is(h2, h3):focus-visible {
+  outline: 2px solid var(--kd-link) !important;
+  outline-offset: -2px;
+}
+
+html[data-komplett-dark][data-komplett-service] main .js-toc a {
+  color: var(--kd-link) !important;
+}
+
+html[data-komplett-dark][data-komplett-service] main .js-toc a.is-active-link {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-service] main .link-button
+  a.btn-large:not(.primary, .button-primary, .btn-primary) {
+  background-color: var(--kd-raised) !important;
+  border-color: #68717d !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-service] main .link-button
+  a.btn-large:not(.primary, .button-primary, .btn-primary):hover {
+  background-color: var(--kd-border) !important;
+}
+
+/* The sign-in service uses its own header, form, and alert styles. */
+html[data-komplett-dark][data-komplett-login] {
+  --color-text-primary: var(--kd-text);
+  --color-blue-50: #172d41;
+  --color-green-50: #192f26;
+  --color-yellow-50: #33291b;
+  --color-red-50: #392129;
+}
+
+html[data-komplett-login] .navigation-header > #komplett-dark-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  html[data-komplett-login] .navigation-header {
+    padding-inline: 8px;
+  }
+
+  html[data-komplett-login] .navigation-header .navigation-links {
+    gap: 6px;
+  }
+
+  html[data-komplett-login] .navigation-header .store-links .link:first-of-type {
+    padding-right: 8px;
+  }
+
+  html[data-komplett-login] .navigation-header .store-links .link:last-of-type {
+    padding-left: 8px;
+  }
+
+  html[data-komplett-login] .navigation-header > #komplett-dark-toggle {
+    font-size: 12px;
+  }
+}
+
+html[data-komplett-dark][data-komplett-login] :is(.navigation-header, .form-section .separator, footer > .row) {
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-login]:has(#kd-login-logo-dark) .navigation-header .logo img {
+  filter: url("#kd-login-logo-dark");
+}
+
+html[data-komplett-dark][data-komplett-login] .navigation-header .back-arrow path[fill="white"] {
+  fill: var(--kd-raised);
+}
+
+html[data-komplett-dark][data-komplett-login] .navigation-header .back-arrow path[fill="#222222"] {
+  fill: var(--kd-text);
+}
+
+html[data-komplett-dark][data-komplett-login] :is(
+  .navigation-header .store-links .link, .form-section :is(h1, h2, h3, .label, .back-to-search),
+  .club-benefits-wrapper :is(h2, h4, li), .field-hint, .form-section .checkbox-disclosure summary
+) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-login] :is(.body-content a[href]:not(.button), .form-section .showValue) {
+  color: var(--kd-link) !important;
+}
+
+html[data-komplett-dark][data-komplett-login] :is(.copyright, .form-section .separator span) {
+  color: var(--kd-muted) !important;
+}
+
+html[data-komplett-dark][data-komplett-login] .form-section .separator span {
+  background-color: var(--kd-page) !important;
+}
+
+html[data-komplett-dark][data-komplett-login] .form-section :is(.field, .drop-button, .button.clear) {
+  color: var(--kd-text) !important;
+  background-color: var(--kd-raised) !important;
+  border-color: #68717d !important;
+}
+
+html[data-komplett-dark][data-komplett-login] .form-section .button.clear:is(:hover, :active) {
+  background-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-login] .form-section :is(.field, .drop-button):focus {
+  border-color: var(--kd-link) !important;
+}
+
+html[data-komplett-dark][data-komplett-login] :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--kd-link);
+  outline-offset: 2px;
+}
+
+html[data-komplett-dark][data-komplett-login] :is(.form-section .errorMessage, .field-validation-error),
+html[data-komplett-dark][data-komplett-login] .form-section .label.is-required::after {
+  color: #ffc3c8 !important;
+}
+
+html[data-komplett-dark][data-komplett-login] .form-section .field[aria-invalid="true"] {
+  border-color: #ffc3c8 !important;
+}
+
+html[data-komplett-dark][data-komplett-login] .alert-wrapper.success {
+  background-color: var(--color-green-50) !important;
+}
+
+html[data-komplett-dark][data-komplett-login] .alert-wrapper.info {
+  background-color: var(--color-blue-50) !important;
+}
+
+html[data-komplett-dark][data-komplett-login] .alert-wrapper.warning {
+  background-color: var(--color-yellow-50) !important;
+}
+
+html[data-komplett-dark][data-komplett-login] .alert-wrapper.error {
+  background-color: var(--color-red-50) !important;
+}
+
+/* The React cart and its dialogs use a separate stylesheet. */
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal) {
+  background-color: var(--kd-page) !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal) :is(
+  .summary-grid, .summary-wrapper, .quantity-picker-wrapper,
+  .cart-item-service-wrapper, .cart-item-insurance-wrapper
+) {
+  background-color: var(--kd-surface) !important;
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal)
+  :is(.cart-item, .cart-subheader, .cart-item-separator, .summary-line, .service-options) {
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal) :is(
+  .cart-subheader, .summary-grid h3 > span, .summary-row-label, .summary-row-price-excl-vat,
+  .cart-item-product-line-stock-status-details, .service-price-excl-vat
+) {
+  color: var(--kd-muted) !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal) :is(
+  .cart-item-product-line-wrapper, .cart-item-product-line-wrapper :is(h2, p), .product-link,
+  .grouped-cart-item-header, .service-information :is(h2, h3), .service-price, .option-price,
+  .summary-price, .summary-row-value:not(.variant), .quantity-price-container :is(.price-variant, .price-original),
+  .quantity-price-container .text-wrapper > span:not(.price-discount), .remove-item-link span,
+  .quantity-picker-wrapper :is(button, input)
+) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal)
+  :is(a:not(.product-link), .cart-action, .product-line-description-toggle, .service-information .read-more) {
+  color: var(--kd-link) !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal)
+  button:is(.tertiary-grey, .flat, .secondary):not(.cart-action, :disabled) {
+  color: var(--kd-text) !important;
+  background-color: var(--kd-raised) !important;
+  border-color: #68717d !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal)
+  button:is(.tertiary-grey, .flat, .secondary):not(.cart-action, :disabled):hover {
+  background-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal)
+  :is(.cart-item-product-line-discount-label, .discount-value-new, .summary-row-wrapper.with-discount) {
+  background-color: #193942 !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal) .summary-row-value.variant {
+  color: #ffc3c8 !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal) .alert-wrapper.success {
+  background-color: #192f26 !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal) .alert-wrapper.info {
+  background-color: #172d41 !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal) .alert-wrapper.warning {
+  background-color: #33291b !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal) .alert-wrapper.error {
+  background-color: #392129 !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal) .loading-overlay {
+  background: linear-gradient(transparent 50%, rgb(20 22 26 / 50%)) !important;
+}
+
+html[data-komplett-dark] :is(#cart-page-react, .generalModalPortal)
+  :is(.loading-overlay .throbber, .button-loader) {
+  background-color: rgb(20 22 26 / 50%) !important;
+}
+
+html[data-komplett-dark] .icon-filter-button__container .icon-filter-button__group-item {
+  background-color: var(--kd-surface) !important;
+  border-color: #68717d !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] .icon-filter-button__container .icon-filter-button__name {
+  color: inherit !important;
+}
+
+html[data-komplett-dark] .icon-filter-button__container svg.icon-filter-button__image path {
+  fill: currentColor !important;
+}
+
+html[data-komplett-dark] .icon-filter-button__container
+  .icon-filter-button__group-item:is(:hover, .icon-filter-button--active, [aria-current="page"]) {
+  background-color: var(--kd-raised) !important;
+}
+
+html[data-komplett-dark] .icon-filter-button__container
+  .icon-filter-button__group-item:is(.icon-filter-button--active, [aria-current="page"]) {
+  border-color: #f8b912 !important;
+}
+
+html[data-komplett-dark] .icon-filter-button__container .icon-filter-button__group-item:focus-visible {
+  outline: 2px solid var(--kd-link);
+  outline-offset: -3px;
+}
+
+/* Header, navigation, search, dropdowns, and site dialogs. */
+html[data-komplett-dark] :is(
+  .navigation-header, .header__wrapper--bottom, .universal-selling-points--wrapper,
+  .user-profile__dropdown, .aa-Panel, .aa-DetachedContainer, .aa-DetachedFormContainer,
+  .aa-Form, .aa-LoadingIndicator, .autocomplete, .caas__footer--content,
+  .drawer-container, .modal-content, .addtocart-drawer-container, .benefit-menu__header,
+  .mega-menu, .mega-menu__container, .mega-menu__content,
+  #coi-banner-wrapper, #coi-banner-wrapper #coi-banner, #coi-banner-wrapper .coi-modal
+) {
+  background-color: var(--kd-surface) !important;
+  color: var(--kd-text) !important;
+  --aa-text-color-rgb: 236, 237, 240;
+  --aa-muted-color-rgb: 185, 192, 203;
+  --aa-background-color-rgb: 30, 34, 40;
+  --aa-selected-color-rgb: 116, 164, 220;
+  --aa-input-background-color-rgb: 30, 34, 40;
+  --aa-primary-color-rgb: 147, 206, 255;
+}
+
+html[data-komplett-dark] .navigation-header :is(
+  .icon-button, .icon-button__label, .b2c-b2b-selector a, .marketing-links-container a,
+  .top-bar-container > li > a, .user-profile__item--wrapper, .aa-SubmitButton, .aa-SubmitIcon
+),
+html[data-komplett-dark] :is(
+  .caas__footer--content :is(a, .heading), .universal-selling-points--item a,
+  .universal-selling-points--link span, .benefit-menu__header--wrapper__header-title
+) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] .caas__footer--content svg.arrow path[stroke="black"] {
+  stroke: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] :is(
+  .navigation-header .icon-button__container, .universal-selling-points--item
+) svg [fill]:not([fill="none"]) {
+  fill: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] .navigation-header :is(.header__wrapper--top, .header__wrapper--bottom) {
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark] .megaMenu-dropdown-container {
+  background-color: var(--kd-surface) !important;
+  border-bottom: 1px solid var(--kd-border);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 30%);
+}
+
+html[data-komplett-dark] .megaMenu-dropdown-container :is(.item_category-name, .department-link-container) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] .megaMenu-dropdown-container .item_sub-category-name {
+  color: var(--kd-muted) !important;
+}
+
+html[data-komplett-dark] .megaMenu-dropdown-container .department-link-container :is(.link, .icon) {
+  color: inherit !important;
+}
+
+html[data-komplett-dark] .megaMenu-dropdown-container a:is(:hover, :focus-visible) {
+  color: var(--kd-link) !important;
+}
+
+html[data-komplett-dark] .megaMenu-dropdown-container a:focus-visible {
+  outline: 2px solid var(--kd-link);
+  outline-offset: 2px;
+}
+
+/* A backing keeps black icons readable and preserves multicolor campaign icons. */
+html[data-komplett-dark] .megaMenu-dropdown-container .item_icon[style*="data:image/svg+xml"] {
+  background-color: #aeb6c2;
+  background-size: 20px;
+  border-radius: 4px;
+}
+
+/* Use the site's dark logo filter when its header supplies it. */
+html[data-komplett-dark]:has(svg #caas-logo-dark)
+  :is(.navigation-header .header__logo--image, .mobile-navigation > nav > div > a.logo > img) {
+  filter: url("#caas-logo-dark");
+}
+
+html[data-komplett-dark]:not(:has(svg #caas-logo-dark, > head > meta[name="color-scheme"][content="dark"]))
+  .navigation-header picture:has(.header__logo--image) {
+  display: inline-flex;
+  border-radius: 4px;
+  background: #fff;
+}
+
+html[data-komplett-dark] body :is(input:not([type=range], [type=checkbox], [type=radio], [type=submit]),
+  select, textarea, .benefit-menu__close-button, .aa-DetachedSearchButton) {
+  background-color: var(--kd-raised) !important;
+  color: var(--kd-text) !important;
+  border-color: var(--kd-border);
+}
+
+html[data-komplett-dark] body :is(input, textarea)::placeholder {
+  color: var(--kd-muted) !important;
+  opacity: 1;
+}
+
+html[data-komplett-dark] :is(#MainContent, .drawer-container, .modal-content)
+  a:not([class*="button"], .btn, [class*="cta"], [class*="banner"], [aria-current="page"]) {
+  color: var(--kd-link);
+}
+
+html[data-komplett-dark] :is(
+  .breadcrumbs-wrapper, .product-main-info-partnumber-store, .product-main-info-partnumber-manufacturer,
+  .product-main-info-webtext2, .benefit-signIn-input-container__description, .review-rating,
+  .starRating-flex .review-indicator > span
+) {
+  color: var(--kd-muted) !important;
+}
+
+/* Product and legacy shopping surfaces. */
+html[data-komplett-dark] :is(
+  .product-box-card, .product-box-card-no-top, .product-main-info, .productinfo,
+  .product-main-info__buy, .responsive-table, .product-details, .swipe-nav-page-indicator,
+  .callback-cta, .callback-cta-thumbnail, .read-more-toggle, .swiper-next-button,
+  .swiper-prev-button, .swiper-slide-button, komplett-sticky-add-to-cart,
+  komplett-stock-and-freight, .cart-summary, .shopping-cart, .order-summary,
+  .button-separator span, .benefit-signIn-input-container__input--date
+) {
+  background-color: var(--kd-surface) !important;
+  color: var(--kd-text) !important;
+  border-color: var(--kd-border);
+}
+
+html[data-komplett-dark] :is(
+  .product-main-info-webtext1, .product-price-now, .callback-cta__title,
+  .callback-cta__text, .callback-cta__description, .product-responsive-info,
+  .product-technical-details .responsive-table :is(td, th)
+) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] .product-responsive-info
+  :is(h1, h2, h3, h4, p, li, dt, dd):not([style*="color:"]) {
+  color: inherit;
+}
+
+html[data-komplett-dark] .product-images {
+  background-color: var(--kd-surface);
+  border-radius: 4px;
+}
+
+html[data-komplett-dark] :is(.manufacturer-link-logo, .prisjakt_cheapest_a) {
+  background-color: #fff;
+  border-radius: 4px;
+}
+
+html[data-komplett-dark] .prisjakt_cheapest_a {
+  display: inline-block;
+  padding: 3px 5px;
+}
+
+html[data-komplett-dark] :is(
+  .product-images, .medium-image-carousel, .thumb-preview-carousel, .large-image-carousel
+) img {
+  mix-blend-mode: normal !important;
+}
+
+html[data-komplett-dark] :is(.responsive-table td, .responsive-table th, komplett-accordion, .bottom-line) {
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark] .responsive-table :is(tbody tr:nth-child(even), caption),
+html[data-komplett-dark] komplett-progress-bar {
+  background-color: var(--kd-raised) !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] .social_proof {
+  background-color: #352a16 !important;
+  color: #ffdc8b !important;
+}
+
+html[data-komplett-dark] .addedToCart {
+  color: #ffdc8b !important;
+}
+
+/* Header controls follow the site's icon-button layout and label hover. */
+#komplett-dark-toggle[data-placement="header"] {
+  align-self: flex-start;
+  flex-shrink: 0;
+  background: transparent;
+  color: #222;
+}
+
+html:is([data-komplett-dark], :has(> head > meta[name="color-scheme"][content="dark"]))
+  #komplett-dark-toggle[data-placement="header"] {
+  color: var(--kd-text, #fff);
+}
+
+#komplett-dark-toggle[data-placement="header"] svg {
+  width: 30px;
+  height: 30px;
+}
+
+#komplett-dark-toggle {
+  appearance: none;
+}
+
+#komplett-dark-toggle:not([data-placement="header"]) {
+  --toggle-background: #f4f5f7;
+  --toggle-hover: #e8eaed;
+  --toggle-border: #a4aab2;
+  --toggle-text: #222;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex: 0 0 auto;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 5px 8px;
+  margin: 0 0 0 4px;
+  border: 1px solid var(--toggle-border);
+  border-radius: 4px;
+  background: var(--toggle-background);
+  color: var(--toggle-text);
+  cursor: pointer;
+}
+
+html[data-komplett-dark] #komplett-dark-toggle:not([data-placement="header"]) {
+  --toggle-background: var(--kd-surface);
+  --toggle-hover: var(--kd-raised);
+  --toggle-border: #68717d;
+  --toggle-text: var(--kd-text);
+}
+
+#komplett-dark-toggle:not([data-placement="header"]):hover {
+  background: var(--toggle-hover);
+}
+
+#komplett-dark-toggle:focus-visible {
+  outline: 2px solid #438fcd;
+  outline-offset: 2px;
+}
+
+#komplett-dark-toggle svg {
+  display: block;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html:not([data-komplett-dark]) #komplett-dark-toggle .kd-sun,
+html[data-komplett-dark] #komplett-dark-toggle .kd-moon,
+#komplett-dark-toggle:not([data-placement="header"]) .icon-button__label {
+  display: none;
+}
+
+#komplett-dark-toggle:not([data-placement="header"]) .icon-button__container {
+  width: auto;
+  height: auto;
+}
+
+#komplett-dark-toggle[data-placement="product"] {
+  align-self: stretch;
+  justify-self: start;
+  min-width: 44px;
+  margin: 2px 0;
+}
+
+#komplett-dark-toggle[data-placement="floating"] {
+  position: fixed;
+  z-index: 1000;
+  bottom: 14px;
+  right: 14px;
+}
+

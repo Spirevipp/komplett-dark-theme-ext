@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Komplett Dark Theme",
+  "version": "1.0.21",
+  "description": "Mørk modus for Komplett.no og KomplettBedrift.no med originale produktbilder.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://*.komplett.no/*", "https://*.komplettbedrift.no/*"],
+      "js": ["component-readiness.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://*.komplett.no/*", "https://*.komplettbedrift.no/*"],
+      "css": ["theme.css", "account.css"],
+      "js": ["components.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
