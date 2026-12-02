@@ -21,10 +21,11 @@ To publish a new version, update `version` in `manifest.json`, commit the change
 
 ```sh
 git tag v1.0.22
-git push origin main v1.0.22
+git push origin main
+git push origin v1.0.22
 ```
 
-GitHub Actions builds the ZIP from the tagged commit, checks that the tag matches the manifest version, and publishes a GitHub release with the ZIP attached.
+GitHub Actions builds the ZIP from the tagged commit, checks that the tag matches the manifest version, and publishes a GitHub release with the ZIP attached. If the tag already exists and has no release, run **Release extension** manually from the Actions tab and enter the tag.
 
 ## Preview in DevTools
 
