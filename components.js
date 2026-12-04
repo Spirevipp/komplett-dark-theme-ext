@@ -60,9 +60,23 @@ const komplettDarkComponents = `
     --text-color: var(--kd-text);
   }
 
+  :host(komplett-split-view-banners-banner):host-context(html[data-komplett-dark])
+    :is(.light-theme, .dark-theme) > .caption > .cta {
+    --icon-color: #222;
+    color: #222 !important;
+  }
+
   :host(komplett-search-results-action-bar):host-context(html[data-komplett-dark]) select {
     appearance: auto;
     background-image: none;
+  }
+
+  :host(komplett-search-results-action-bar):host-context(html[data-komplett-dark])
+    .view-mode-switch button:disabled {
+    --icon-color: var(--kd-text);
+    background-color: var(--kd-raised) !important;
+    border-color: var(--kd-link) !important;
+    color: var(--kd-text) !important;
   }
 
   :host(komplett-alert):host-context(html[data-komplett-dark]) .alert {

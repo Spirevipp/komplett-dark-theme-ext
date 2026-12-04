@@ -22,6 +22,77 @@ html[data-komplett-dark] .campaign-content .rte-content
   color: var(--kd-text) !important;
 }
 
+/* CMS rows and headings can paint their own white background. */
+html[data-komplett-dark] .campaign-content .row__background[style*="background-color: #ffffff" i],
+html[data-komplett-dark] .campaign-content .header-component[style*="background: #ffffff" i] {
+  background-color: var(--kd-surface) !important;
+}
+
+html[data-komplett-dark] .campaign-content .header-component[style*="background: #ffffff" i] {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] .campaign-content .header-component[style*="background: #ffffff" i] > a {
+  color: inherit !important;
+}
+
+html[data-komplett-dark] .campaign-content .header-component[style*="background: #ffffff" i]
+  > a svg path[fill="#000000" i] {
+  fill: currentColor;
+}
+
+/* The Advent calendar has its own palette and yellow campaign accents. */
+html[data-komplett-dark] #kj26-calendar-2026 {
+  --ink: var(--kd-text);
+  --light: var(--kd-surface);
+  --grey: var(--kd-raised);
+}
+
+html[data-komplett-dark] #kj26-calendar-2026 :is(.hero-art, .social, .cta, .day.today, .product-sale, .product-save) {
+  --ink: #222;
+}
+
+html[data-komplett-dark] #kj26-calendar-2026 :is(.back, .day.open) {
+  color: var(--kd-link);
+}
+
+html[data-komplett-dark] #kj26-calendar-2026 .day.today {
+  color: var(--ink);
+}
+
+html[data-komplett-dark] #kj26-calendar-2026 :is(.day.open, .product, .previous summary, .close-luke,
+  .elf-message, .kj26-product-controls button) {
+  background-color: var(--kd-raised);
+  border-color: var(--kd-border);
+}
+
+html[data-komplett-dark] #kj26-calendar-2026 :is(.day.open, .close-luke, .kj26-product-controls button:enabled):hover {
+  background-color: var(--kd-border);
+  border-color: var(--kd-link);
+}
+
+html[data-komplett-dark] #kj26-calendar-2026 .day.locked {
+  background: var(--kd-surface);
+  border-color: var(--kd-border);
+}
+
+html[data-komplett-dark] #kj26-calendar-2026 .day.locked::before {
+  background-color: var(--kd-border);
+}
+
+html[data-komplett-dark] #kj26-calendar-2026 :is(.day.locked, .note, .product small, .pending,
+  .product-description, .price-pending, .kj26-bundle-date, .product-visual.placeholder) {
+  color: var(--kd-muted);
+}
+
+html[data-komplett-dark] #kj26-calendar-2026 :is(.product, .close-luke, .elf-message) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] #kj26-calendar-2026 .video-placeholder {
+  background-color: var(--kd-page);
+}
+
 /* LIVE Kjøpshjelp pins the step copy and FAQ heading to light-mode ink. */
 html[data-komplett-dark]:has(> head > link[rel="canonical"][href*="/kampanje/138467/"])
   .campaign-content .rte-content :is([style^="color: #222222;"], [style*="; color: #222222;"]) {
@@ -202,9 +273,26 @@ html[data-komplett-dark][data-komplett-login] .navigation-header .back-arrow pat
 
 html[data-komplett-dark][data-komplett-login] :is(
   .navigation-header .store-links .link, .form-section :is(h1, h2, h3, .label, .back-to-search),
-  .club-benefits-wrapper :is(h2, h4, li), .field-hint, .form-section .checkbox-disclosure summary
+  .club-benefits-wrapper :is(h2, h4, h5, li), .field-hint, .form-section .checkbox-disclosure summary,
+  .form-frame :is(.form-text, p, label), .form-section [class*="Checkbox-module__label"],
+  .form-section .checkbox-disclosure details > span,
+  .club-date-of-birth__field button
 ) {
   color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark][data-komplett-login] :is(.form-frame, .form-section .checkbox-disclosure details > span) {
+  background-color: var(--kd-surface) !important;
+  border-color: var(--kd-border) !important;
+}
+
+html[data-komplett-dark][data-komplett-login] .club-date-of-birth__field {
+  background-color: var(--kd-raised) !important;
+  border-color: #68717d;
+}
+
+html[data-komplett-dark][data-komplett-login] #club-date-of-birth-hint {
+  color: var(--kd-muted) !important;
 }
 
 html[data-komplett-dark][data-komplett-login] :is(.body-content a[href]:not(.button), .form-section .showValue) {
@@ -357,6 +445,25 @@ html[data-komplett-dark] .icon-filter-button__container .icon-filter-button__gro
   color: var(--kd-text) !important;
 }
 
+/* Campaign gift filters define their tile backgrounds with !important. */
+html[data-komplett-dark] .caas .campaign-content .icon-filter-button__container .icon-filter-button__group-item--with-image
+  :is(.icon-filter-button__name, .icon-filter-button__image) {
+  color: inherit !important;
+}
+
+html[data-komplett-dark] .caas .campaign-content .icon-filter-button__container
+  .icon-filter-button__group-item--with-image:not(.ifb-jul) {
+  background-color: var(--kd-surface) !important;
+  border-color: #68717d !important;
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] .caas .campaign-content .icon-filter-button__container
+  .icon-filter-button__group-item--with-image:not(.ifb-jul):is(:hover, :focus-visible, .icon-filter-button--active, .ifb-her) {
+  background-color: var(--kd-raised) !important;
+  border-color: #f8b912 !important;
+}
+
 html[data-komplett-dark] .icon-filter-button__container .icon-filter-button__name {
   color: inherit !important;
 }
@@ -401,13 +508,26 @@ html[data-komplett-dark] :is(
 
 html[data-komplett-dark] .navigation-header :is(
   .icon-button, .icon-button__label, .b2c-b2b-selector a, .marketing-links-container a,
-  .top-bar-container > li > a, .user-profile__item--wrapper, .aa-SubmitButton, .aa-SubmitIcon
+  .top-bar-container > li > a, .top-bar-container > li > ul > li > a,
+  .user-profile__item--wrapper, .aa-SubmitButton, .aa-SubmitIcon
 ),
 html[data-komplett-dark] :is(
   .caas__footer--content :is(a, .heading), .universal-selling-points--item a,
   .universal-selling-points--link span, .benefit-menu__header--wrapper__header-title
 ) {
   color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] #caas-header .info-bar {
+  background-color: var(--kd-raised) !important;
+}
+
+html[data-komplett-dark] #caas-header .info-bar--content {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] #caas-header .info-bar--content a {
+  color: var(--kd-link) !important;
 }
 
 html[data-komplett-dark] .caas__footer--content svg.arrow path[stroke="black"] {
@@ -490,13 +610,24 @@ html[data-komplett-dark] :is(#MainContent, .drawer-container, .modal-content)
 
 html[data-komplett-dark] :is(
   .breadcrumbs-wrapper, .product-main-info-partnumber-store, .product-main-info-partnumber-manufacturer,
-  .product-main-info-webtext2, .benefit-signIn-input-container__description, .review-rating,
+  .product-main-info-webtext2, .product-price-before, .benefit-signIn-input-container__description, .review-rating,
   .starRating-flex .review-indicator > span
 ) {
   color: var(--kd-muted) !important;
 }
 
 /* Product and legacy shopping surfaces. */
+html[data-komplett-dark] #product-section-delivery .rich-text-editor
+  :is(p, strong, span):not([style*="background:"]):is(
+    [style^="color: #222222;" i], [style*="; color: #222222;" i], [style*="; color: rgb(34, 34, 34);" i]
+  ) {
+  color: var(--kd-text) !important;
+}
+
+html[data-komplett-dark] #product-section-delivery .rich-text-editor [style*="color: #4a4742;" i] {
+  color: var(--kd-muted) !important;
+}
+
 html[data-komplett-dark] :is(
   .product-box-card, .product-box-card-no-top, .product-main-info, .productinfo,
   .product-main-info__buy, .responsive-table, .product-details, .swipe-nav-page-indicator,

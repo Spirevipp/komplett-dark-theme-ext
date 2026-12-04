@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Komplett Dark Theme",
-  "version": "1.0.21",
+  "version": "1.0.22",
   "description": "Mørk modus for Komplett.no og KomplettBedrift.no med originale produktbilder.",
   "permissions": ["storage"],
   "content_scripts": [
