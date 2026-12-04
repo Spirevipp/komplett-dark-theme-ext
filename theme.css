@@ -22,13 +22,22 @@ html[data-komplett-dark] .campaign-content .rte-content
   color: var(--kd-text) !important;
 }
 
-/* CMS rows and headings can paint their own white background. */
-html[data-komplett-dark] .campaign-content .row__background[style*="background-color: #ffffff" i],
-html[data-komplett-dark] .campaign-content .header-component[style*="background: #ffffff" i] {
+/* Komplett paints neutral CMS rows edge to edge using a border-image. */
+html[data-komplett-dark] .campaign-content .row__background:is(
+  [style*="background-color: #ffffff" i], [style*="background-color: #f7f5f5" i]
+) {
+  --komplett-cms-row-background-color: var(--kd-surface);
   background-color: var(--kd-surface) !important;
 }
 
+/* The Komplett-PC campaign sets the title and benefit headings to dark ink inline. */
+html[data-komplett-dark]:has(> head > link[rel="canonical"][href$="/brand/komplett-pc" i])
+  .campaign-content .rte-content :is(h1, h4):is([style^="color: #222;" i], [style*="; color: #222;" i]) {
+  color: var(--kd-text) !important;
+}
+
 html[data-komplett-dark] .campaign-content .header-component[style*="background: #ffffff" i] {
+  background-color: var(--kd-surface) !important;
   color: var(--kd-text) !important;
 }
 

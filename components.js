@@ -43,6 +43,10 @@ const komplettDarkComponents = `
     color: #ffdc8b !important;
   }
 
+  :host(komplett-product-card-discount-tag):host-context(html[data-komplett-dark]) .tag {
+    color: #222 !important;
+  }
+
   :host(komplett-product-card-image):host-context(html[data-komplett-dark]) img {
     /* The site's multiply blend darkens the whole photo over a dark card. */
     mix-blend-mode: normal !important;
